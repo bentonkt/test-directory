@@ -95,6 +95,7 @@ class Game:
         pygame.display.set_caption("Snake Game")
         self.clock = pygame.time.Clock()
         self.font = pygame.font.Font(None, 36)
+        self.current_fps = FPS
         
         self.snake = Snake()
         self.food = Food()
@@ -133,6 +134,7 @@ class Game:
             self.snake.grow()
             self.food.spawn()
             self.score += 10
+            self.current_fps *= 2
         
         # Check collision
         if self.snake.check_collision():
@@ -162,7 +164,7 @@ class Game:
             running = self.handle_input()
             self.update()
             self.draw()
-            self.clock.tick(FPS)
+            self.clock.tick(self.current_fps)
         
         pygame.quit()
 
