@@ -11,7 +11,7 @@ WINDOW_HEIGHT = 600
 GRID_SIZE = 20
 GRID_WIDTH = WINDOW_WIDTH // GRID_SIZE
 GRID_HEIGHT = WINDOW_HEIGHT // GRID_SIZE
-FPS = 10
+BASE_FPS = 10
 
 # Colors
 BLACK = (0, 0, 0)
@@ -99,6 +99,7 @@ class Game:
         self.snake = Snake()
         self.food = Food()
         self.score = 0
+        self.current_fps = BASE_FPS
         self.game_over = False
     
     def handle_input(self):
@@ -133,6 +134,7 @@ class Game:
             self.snake.grow()
             self.food.spawn()
             self.score += 10
+            self.current_fps *= 2
         
         # Check collision
         if self.snake.check_collision():
@@ -147,6 +149,8 @@ class Game:
         # Draw score
         score_text = self.font.render(f"Score: {self.score}", True, WHITE)
         self.screen.blit(score_text, (10, 10))
+        speed_text = self.font.render(f"Speed: {self.current_fps} FPS", True, YELLOW)
+        self.screen.blit(speed_text, (10, 45))
         
         # Draw game over message
         if self.game_over:
@@ -162,7 +166,7 @@ class Game:
             running = self.handle_input()
             self.update()
             self.draw()
-            self.clock.tick(FPS)
+            self.clock.tick(self.current_fps)
         
         pygame.quit()
 
